@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-white: #FFFFFF;
+  --color-dark-gray: #242424;
+  --color-muted-blue: #5C7C89;
+  --color-dark-teal: #1F4959;
+  --color-very-dark-blue: #011425;
+  
+  --color-primary: var(--color-dark-teal);
+  --color-secondary: var(--color-muted-blue);
+  --color-accent: var(--color-dark-gray);
+  --color-background: var(--color-white);
+  --color-surface: var(--color-very-dark-blue);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-dark-gray antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  html.dark body {
+    @apply bg-very-dark-blue text-white;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .page-enter {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #5C7C89;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #242424;
+}
+
+/* Prose styles for markdown */
+.prose-custom h1, .prose-custom h2, .prose-custom h3 {
+  @apply font-bold text-dark-gray dark:text-white mb-2;
+}
+.prose-custom h1 { @apply text-xl; }
+.prose-custom h2 { @apply text-lg; }
+.prose-custom h3 { @apply text-base; }
+.prose-custom p { @apply text-muted-blue dark:text-white mb-3 leading-relaxed; }
+.prose-custom ul, .prose-custom ol { @apply pl-5 mb-3 space-y-1; }
+.prose-custom li { @apply text-muted-blue dark:text-white; }
+.prose-custom code { @apply bg-dark-gray/10 dark:bg-white/10 px-1.5 py-0.5 rounded text-sm font-mono; }
+.prose-custom pre { @apply bg-dark-gray/10 dark:bg-white/10 p-3 rounded-lg overflow-x-auto mb-3; }
+.prose-custom blockquote { @apply border-l-4 border-dark-teal pl-4 italic text-muted-blue dark:text-white; }
+.prose-custom strong { @apply font-semibold text-dark-gray dark:text-white; }
